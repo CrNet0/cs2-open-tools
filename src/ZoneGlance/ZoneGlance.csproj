@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Mod.Common.props" />
+  <ItemGroup>
+    <Compile Include="..\Shared\Kit\ModSupport.cs" LinkBase="Shared" />
+
+  </ItemGroup>
+</Project>
