@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Mod.Common.props" />
+  <ItemGroup>
+    <Compile Include="..\Shared\Core\*.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\ModSupport.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\CursorTip.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\PointerTool.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\Definitions.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\UndoLog.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\PlacementTool.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Kit\OutlineTool.cs" LinkBase="Shared" />
+
+  </ItemGroup>
+</Project>
