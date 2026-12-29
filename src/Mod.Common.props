@@ -1,0 +1,24 @@
+<Project>
+  <!-- With the game's modding toolchain: the real assemblies. Without it: hand-written stubs, type check only. -->
+  <PropertyGroup>
+    <ToolPath>$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))</ToolPath>
+    <RealGame Condition="'$(ToolPath)' != '' And Exists('$(ToolPath)\Mod.props')">true</RealGame>
+    <Configurations>Debug;Release</Configurations>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+  <Import Project="$(ToolPath)\Mod.props" Condition="'$(RealGame)' == 'true'" />
+  <Import Project="$(ToolPath)\Mod.targets" Condition="'$(RealGame)' == 'true'" />
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(RealGame)' == 'true'">
+    <Reference Include="Game;Colossal.Core;Colossal.Collections;Colossal.Mathematics;Colossal.Logging;Colossal.IO.AssetDatabase;Colossal.Localization;Colossal.UI;Colossal.UI.Binding;Colossal.PSI.Common;Newtonsoft.Json;Unity.InputSystem;UnityEngine.CoreModule;Unity.Burst;Unity.Collections;Unity.Entities;Unity.Mathematics" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RealGame)' != 'true'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\stubs\GameStubs\GameStubs.csproj" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
